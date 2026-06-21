@@ -1,0 +1,14 @@
+(* Test executable basis: the library plus the test harness and runner. *)
+
+$(SML_LIB)/basis/basis.mlb
+
+../lib/github.com/sjqtentacles/sml-inflate/inflate.mlb
+
+harness.sml
+fixtures.sml
+support.sml
+test_checksum.sml
+test_decode.sml
+test_edge.sml
+entry.sml
+main.sml
