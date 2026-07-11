@@ -47,15 +47,26 @@ the trailer checksum and raise on mismatch.
 
 ## Example
 
-```sml
-(* Decompress a gzip blob read from disk. *)
-val raw   = (* ... read a .gz file into a Word8Vector.vector ... *)
-val plain = Inflate.gunzip raw
-val text  = Byte.bytesToString plain
+`make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which
+decompresses a raw-DEFLATE stored block and a zlib stream, then computes CRC-32
+and Adler-32 over standard test vectors — all from fixed literal byte vectors,
+so the output is byte-identical under MLton and Poly/ML:
 
-(* Checksums on their own. *)
-val () = print (Word32.fmt StringCvt.HEX (Inflate.crc32 (Byte.stringToBytes "123456789")))
-(* prints CBF43926 *)
+```
+=== sml-inflate demo ===
+
+Raw DEFLATE (stored block):
+  inflate(17 bytes) = "hello, world"
+
+zlib stream (header + fixed-Huffman body + Adler-32 trailer):
+  zlib(57 bytes) -> 360 bytes
+  first 43 chars: "The quick brown fox jumps over the lazy dog"
+  (Adler-32 trailer verified during decode)
+
+Checksums (standard test vectors):
+  crc32   "123456789" = CBF43926
+  adler32 "123456789" = 091E01DE
+  adler32 "Wikipedia" = 11E60398
 ```
 
 ## Building & testing
