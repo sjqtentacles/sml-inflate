@@ -1,5 +1,7 @@
 # sml-inflate
 
+[![CI](https://github.com/sjqtentacles/sml-inflate/actions/workflows/ci.yml/badge.svg)](https://github.com/sjqtentacles/sml-inflate/actions/workflows/ci.yml)
+
 Pure-Standard-ML **DEFLATE / zlib / gzip decompression** plus **CRC-32** and
 **Adler-32** checksums. No FFI, no C, no external dependencies — just the
 Basis Library. Deterministic and byte-identical across
