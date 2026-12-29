@@ -9,6 +9,7 @@ fun runAllSuites () =
   ; ChecksumTests.run ()
   ; DecodeTests.run ()
   ; EdgeTests.run ()
+  ; MalformedTests.run ()
   ; Harness.run () )
 
 fun main () =

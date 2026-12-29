@@ -30,7 +30,7 @@ test: $(BIN)/test-mlton
 # Poly/ML has no native .mlb support; the test suite runs at top level and
 # exits on its own, so we just `use` the sources in dependency order.
 poly test-poly:
-	printf 'use "$(LIBDIR)/inflate.sig";\nuse "$(LIBDIR)/inflate.sml";\nuse "test/harness.sml";\nuse "test/fixtures.sml";\nuse "test/support.sml";\nuse "test/test_checksum.sml";\nuse "test/test_decode.sml";\nuse "test/test_edge.sml";\nuse "test/entry.sml";\nuse "test/main.sml";\n' | $(POLY) -q --error-exit
+	printf 'use "$(LIBDIR)/inflate.sig";\nuse "$(LIBDIR)/inflate.sml";\nuse "test/harness.sml";\nuse "test/fixtures.sml";\nuse "test/support.sml";\nuse "test/test_checksum.sml";\nuse "test/test_decode.sml";\nuse "test/test_edge.sml";\nuse "test/test_malformed.sml";\nuse "test/entry.sml";\nuse "test/main.sml";\n' | $(POLY) -q --error-exit
 
 all-tests: test test-poly verify-identical
 

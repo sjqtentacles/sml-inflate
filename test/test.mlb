@@ -10,5 +10,6 @@ support.sml
 test_checksum.sml
 test_decode.sml
 test_edge.sml
+test_malformed.sml
 entry.sml
 main.sml
