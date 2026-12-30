@@ -45,7 +45,9 @@ end
 
 Malformed, truncated, or checksum-failing input raises `Inflate msg` rather
 than a generic `Match` or `Subscript`. The `zlib` and `gunzip` wrappers verify
-the trailer checksum and raise on mismatch.
+the trailer checksum and raise on mismatch. `gunzip` concatenates the members
+of a multi-member file and ignores zero padding after the last one; any other
+trailing bytes raise, in `zlib` too.
 
 ## Example
 
