@@ -6,10 +6,16 @@ $(SML_LIB)/basis/basis.mlb
 
 harness.sml
 fixtures.sml
+oracle.sml
 support.sml
 test_checksum.sml
 test_decode.sml
 test_edge.sml
 test_malformed.sml
+test_paths.sml
+test_oracle.sml
+test_errors.sml
+test_typed.sml
+test_dict.sml
 entry.sml
 main.sml

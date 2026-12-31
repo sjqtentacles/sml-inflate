@@ -1,5 +1,6 @@
-(* demo.sml - decompress raw-DEFLATE and zlib streams and compute the two
-   checksums, all from fixed literal byte vectors (the same shapes the test
+(* demo.sml - decompress raw-DEFLATE and zlib streams, compute the two
+   checksums, and show typed errors, the output limit and a preset
+   dictionary, all from fixed literal byte vectors (the same shapes the test
    suite verifies against Python's reference zlib). Deterministic and
    byte-identical across MLton and Poly/ML. *)
 
@@ -44,3 +45,31 @@ val () = print "Checksums (standard test vectors):\n"
 val () = print ("  crc32   \"123456789\" = " ^ hex8 (I.crc32 (Byte.stringToBytes "123456789")) ^ "\n")
 val () = print ("  adler32 \"123456789\" = " ^ hex8 (I.adler32 (Byte.stringToBytes "123456789")) ^ "\n")
 val () = print ("  adler32 \"Wikipedia\" = " ^ hex8 (I.adler32 (Byte.stringToBytes "Wikipedia")) ^ "\n")
+
+(* The ...With functions return errors as values and take an output limit. *)
+fun show (I.Ok v) = "Ok, " ^ Int.toString (Word8Vector.length v) ^ " bytes"
+  | show (I.Error e) = "Error: " ^ I.errorMessage e
+
+val truncatedZlib =
+  Word8VectorSlice.vector (Word8VectorSlice.slice (zlibComp, 0, SOME 40))
+val badChecksum =
+  Word8Vector.mapi (fn (i, b) => if i = 56 then b + 0w1 else b) zlibComp
+
+val () = print "\nTyped errors and an output limit (zlibWith):\n"
+val () = print ("  whole stream, no limit    : " ^ show (I.zlibWith { maxOutput = NONE } zlibComp) ^ "\n")
+val () = print ("  whole stream, limit 100   : " ^ show (I.zlibWith { maxOutput = SOME 100 } zlibComp) ^ "\n")
+val () = print ("  first 40 bytes only       : " ^ show (I.zlibWith { maxOutput = NONE } truncatedZlib) ^ "\n")
+val () = print ("  last trailer byte changed : " ^ show (I.zlibWith { maxOutput = NONE } badChecksum) ^ "\n")
+
+(* A preset dictionary: text both sides hold, which the stream may refer to.
+   This stream is zlib's compression of "hello, hello!" with the dictionary
+   "hello, world". *)
+val dict = Byte.stringToBytes "hello, world"
+val dictComp =
+  bytes [0wx78,0wxF9,0wx1D,0wx54,0wx04,0wx89,0wxCB,0wx80,0wxB0,0wxC1,0wx94,
+         0wx22,0wx00,0wx21,0wx70,0wx04,0wx96]
+
+val () = print "\nPreset dictionary (zlibWithDict):\n"
+val () = print ("  without the dictionary    : " ^ show (I.zlibWith { maxOutput = NONE } dictComp) ^ "\n")
+val () = print ("  with it                   : \""
+                ^ Byte.bytesToString (I.zlibWithDict dict dictComp) ^ "\"\n")
