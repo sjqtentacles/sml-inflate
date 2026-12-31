@@ -10,6 +10,11 @@ fun runAllSuites () =
   ; DecodeTests.run ()
   ; EdgeTests.run ()
   ; MalformedTests.run ()
+  ; PathTests.run ()
+  ; OracleTests.run ()
+  ; ErrorTests.run ()
+  ; TypedTests.run ()
+  ; DictTests.run ()
   ; Harness.run () )
 
 fun main () =
